@@ -64,3 +64,6 @@ The original is `public/images/rewind-hero-studio.jpg`; the desktop hero uses a
 wide burgundy composition made from that same photograph at
 `public/images/rewind-hero-cinematic.jpg`, and mobile uses a portrait
 composition at `public/images/rewind-hero-mobile.jpg`.
+
+Deployment configuration updated.
+
