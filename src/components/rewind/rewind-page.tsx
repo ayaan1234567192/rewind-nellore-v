@@ -6,12 +6,20 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
-  Clock3,
+  Clapperboard,
+  Database,
+  Flag,
   Film,
   MapPin,
   Menu,
+  Music2,
+  PanelsTopLeft,
   Rewind,
+  Sparkles,
+  Trophy,
   X,
+  type LucideIcon,
+  Zap,
 } from "lucide-react";
 import {
   Dialog,
@@ -30,6 +38,17 @@ import {
 } from "./site-config";
 
 const eventStart = new Date("2026-12-29T00:00:00+05:30").getTime();
+
+const scheduleEventIcons: Record<string, LucideIcon> = {
+  "vibe-coding": PanelsTopLeft,
+  ctf: Flag,
+  "rapid-fire": Zap,
+  "sql-break-the-query": Database,
+  "sports-tfi-quiz": Trophy,
+  dancing: Music2,
+  "movies-songs-memes": Clapperboard,
+  "spot-events": Sparkles,
+};
 
 const navigation = [
   { label: "Home", href: "#home" },
@@ -356,7 +375,7 @@ function AboutSection({ onCategoryNavigate }: { onCategoryNavigate: (href: strin
             title="NOT JUST AN EVENT. IT’S A MEMORY IN THE MAKING."
           />
           <p className="about-lede">
-            REWIND 2K26 is a two-day college fest celebrating technology, creativity and
+            REWIND 2K26 is a two-day college event celebrating technology, creativity, and
             entertainment at Narayana Engineering College, Nellore.
           </p>
           <p className="about-copy__secondary">
@@ -432,7 +451,7 @@ function EventCard({
 }) {
   return (
     <Reveal className="event-card-reveal" delay={delay}>
-      <article className={`event-card ${item.skin}`}>
+      <article id={item.id} className={`event-card ${item.skin}`}>
         <figure className="event-card__media">
           <img
             className="event-card__photo"
@@ -643,7 +662,7 @@ function WhyAttendSection() {
           <SectionHeading
             eyebrow="Four reasons. One rewind."
             title="WHY BE THERE?"
-            description="A little bit of everything that makes a fest feel like your own."
+            description="A little bit of everything that makes this college event feel like your own."
           />
         </Reveal>
         <div className="reason-grid">
@@ -668,32 +687,49 @@ function WhyAttendSection() {
 
 function ScheduleDay({
   number,
-  day,
   date,
+  category,
+  subtitle,
+  events,
   alignment,
 }: {
   number: string;
-  day: string;
   date: string;
+  category: string;
+  subtitle: string;
+  events: EventItem[];
   alignment: "left" | "right";
 }) {
   return (
     <Reveal className={`schedule-day schedule-day--${alignment}`}>
       <article className="schedule-card">
-        <div className="schedule-card__meta">
-          <span>DAY {number}</span>
-          <span>{date}</span>
-        </div>
-        <h3>{day}</h3>
-        <div className="schedule-card__rule" />
-        <div className="schedule-card__placeholder">
-          <span className="schedule-card__dot" />
-          <div>
-            <strong>THE DAY’S LINEUP</strong>
-            <span>Schedule details to be announced</span>
+        <div className="schedule-card__heading">
+          <span className="schedule-card__index">{number}</span>
+          <div className="schedule-card__heading-copy">
+            <h3>{category}</h3>
+            <span className="schedule-card__date">{date}</span>
           </div>
-          <Clock3 size={17} aria-hidden="true" />
         </div>
+        <p className="schedule-card__subtitle">{subtitle}</p>
+        <div className="schedule-card__rule" />
+        <ul className="schedule-card__events">
+          {events.map((event) => {
+            const Icon = scheduleEventIcons[event.id];
+
+            return (
+              <li key={event.id}>
+                <a
+                  className="schedule-card__event-link"
+                  href={`#${event.id}`}
+                  aria-label={`View details for ${event.title}`}
+                >
+                  <Icon size={15} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{event.title}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
         <span className="schedule-card__ticket" aria-hidden="true">
           REWIND
           <br />
@@ -721,8 +757,22 @@ function ExperienceSection() {
             <span>29</span>
             <span>30</span>
           </div>
-          <ScheduleDay number="01" day="Day 1" date="29 DECEMBER 2026" alignment="left" />
-          <ScheduleDay number="02" day="Day 2" date="30 DECEMBER 2026" alignment="right" />
+          <ScheduleDay
+            number="01"
+            date="29 DECEMBER 2026"
+            category="TECH EVENTS"
+            subtitle="Innovation, Technology & Competition."
+            events={techEvents}
+            alignment="left"
+          />
+          <ScheduleDay
+            number="02"
+            date="30 DECEMBER 2026"
+            category="NON-TECH EVENTS"
+            subtitle="Creativity, Culture & Celebration."
+            events={nonTechEvents}
+            alignment="right"
+          />
         </div>
       </div>
     </section>
@@ -910,7 +960,7 @@ function Footer({
           <div className="footer-nav-wrap">
             <span className="footer-label">EXPLORE</span>
             <nav className="footer-nav" aria-label="Footer navigation">
-              <a href="#about">About the fest</a>
+              <a href="#about">About the event</a>
               <a
                 href="#tech-events"
                 onClick={(event) => {
@@ -1091,22 +1141,37 @@ export function RewindPage() {
               </DialogHeader>
               <div className="event-dialog__details">
                 <div>
-                  <h3>Rules &amp; regulations</h3>
-                  <ul>
-                    {selectedEvent.rules.map((rule) => (
-                      <li key={rule}>{rule}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
                   <h3>Participation</h3>
                   <p>{selectedEvent.participation}</p>
                 </div>
-                <div>
-                  <h3>Coordinator</h3>
-                  <p>{selectedEvent.coordinator}</p>
-                </div>
               </div>
+              <section
+                className="event-dialog__section"
+                aria-labelledby="student-coordinators-title"
+              >
+                <h3 id="student-coordinators-title">Student Coordinators</h3>
+                <ul className="event-dialog__coordinators">
+                  <li>
+                    <span>M. Bhargava Reddy</span>
+                    <a href="tel:+919440791151">+91 9440791151</a>
+                  </li>
+                  <li>
+                    <span>K. Shanushka</span>
+                    <a href="tel:+919492000133">+91 94920 00133</a>
+                  </li>
+                </ul>
+              </section>
+              <section className="event-dialog__section" aria-labelledby="event-rules-title">
+                <h3 id="event-rules-title">Rules &amp; Regulations</h3>
+                <ul className="event-dialog__rules">
+                  <li>Maintain fair play and sportsmanship throughout the event.</li>
+                  <li>Cheating, hacking, or using unfair advantages is strictly prohibited.</li>
+                  <li>Respect all participants, coordinators, and organisers.</li>
+                  <li>Abusive language or toxic behaviour is not allowed.</li>
+                  <li>Participants must follow the instructions given by the organisers.</li>
+                  <li>Any violation of rules may lead to disqualification.</li>
+                </ul>
+              </section>
               <div className="event-dialog__note">
                 <CalendarDays size={18} aria-hidden="true" />
                 <span>

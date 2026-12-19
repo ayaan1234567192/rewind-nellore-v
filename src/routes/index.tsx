@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Play it. Relive it. Rewind it! Join REWIND 2K26, a two-day celebration of technology, creativity and entertainment at Narayana Engineering College, Nellore.",
+          "REWIND 2K26 is a two-day college event celebrating technology, creativity, and entertainment at Narayana Engineering College, Nellore.",
       },
       {
         property: "og:title",
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Play it. Relive it. Rewind it! Two days of technology, creativity and entertainment in Nellore.",
+          "REWIND 2K26 is a two-day college event celebrating technology, creativity, and entertainment at Narayana Engineering College, Nellore.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

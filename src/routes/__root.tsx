@@ -85,13 +85,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Play it. Relive it. Rewind it! A two-day celebration at Narayana Engineering College, Nellore.",
+          "REWIND 2K26 is a two-day college event celebrating technology, creativity, and entertainment at Narayana Engineering College, Nellore.",
       },
       { property: "og:title", content: "REWIND 2K26 | Narayana Engineering College, Nellore" },
       {
         property: "og:description",
         content:
-          "Play it. Relive it. Rewind it! A two-day celebration at Narayana Engineering College, Nellore.",
+          "REWIND 2K26 is a two-day college event celebrating technology, creativity, and entertainment at Narayana Engineering College, Nellore.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

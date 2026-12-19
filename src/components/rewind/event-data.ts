@@ -11,9 +11,7 @@ export type EventItem = {
   imageAlt: string;
   subtitle?: string;
   description: string;
-  rules: string[];
   participation: string;
-  coordinator: string;
 };
 
 export const techEvents: EventItem[] = [
@@ -26,9 +24,7 @@ export const techEvents: EventItem[] = [
     image: "/events/vibe-coding.jpg",
     imageAlt: "Students working together at desktop computers in a collaborative lab.",
     description: "Work through a creative UI/UX design challenge with other curious creators.",
-    rules: ["[Add the event rules and regulations here.]"],
     participation: "Individual registration only.",
-    coordinator: "[Add the coordinator's name and contact details.]",
   },
   {
     id: "ctf",
@@ -39,9 +35,7 @@ export const techEvents: EventItem[] = [
     image: "/events/ctf.jpg",
     imageAlt: "A participant facing computer monitors filled with terminal and code screens.",
     description: "Put your security instincts to the test in a capture-the-flag challenge.",
-    rules: ["[Add the event rules and regulations here.]"],
     participation: "Individual registration only.",
-    coordinator: "[Add the coordinator's name and contact details.]",
   },
   {
     id: "rapid-fire",
@@ -52,9 +46,7 @@ export const techEvents: EventItem[] = [
     image: "/events/rapid-fire.jpg",
     imageAlt: "A student marking answers on a quiz sheet in a classroom.",
     description: "Quick questions, quick thinking and a lively quiz atmosphere.",
-    rules: ["[Add the event rules and regulations here.]"],
     participation: "Individual registration only.",
-    coordinator: "[Add the coordinator's name and contact details.]",
   },
   {
     id: "sql-break-the-query",
@@ -65,9 +57,7 @@ export const techEvents: EventItem[] = [
     image: "/events/sql-break-query.jpg",
     imageAlt: "Developer viewing SELECT, JOIN, WHERE and GROUP BY in a SQL workbench.",
     description: "Explore database ideas through code, queries and problem-solving.",
-    rules: ["[Add the event rules and regulations here.]"],
     participation: "Individual registration only.",
-    coordinator: "[Add the coordinator's name and contact details.]",
   },
 ];
 
@@ -81,9 +71,7 @@ export const nonTechEvents: EventItem[] = [
     image: "/events/sports-tfi-quiz.jpg",
     imageAlt: "Students competing in an energetic outdoor team sports game.",
     description: "An energetic mix of sports and TFI trivia for curious fans.",
-    rules: ["[Add the event rules and regulations here.]"],
     participation: "Individual registration only.",
-    coordinator: "[Add the coordinator's name and contact details.]",
   },
   {
     id: "dancing",
@@ -95,9 +83,7 @@ export const nonTechEvents: EventItem[] = [
     imageAlt:
       "Michael Jackson performing live onstage with his arms outstretched in a white costume.",
     description: "Bring movement, music and stage presence to the REWIND spotlight.",
-    rules: ["[Add the event rules and regulations here.]"],
     participation: "Individual registration only.",
-    coordinator: "[Add the coordinator's name and contact details.]",
   },
   {
     id: "movies-songs-memes",
@@ -109,9 +95,7 @@ export const nonTechEvents: EventItem[] = [
     imageAlt: "Friends watching a movie together in a cinema.",
     subtitle: "GUESS IT BEFORE THE BEAT DROPS!",
     description: "A pop-culture celebration of movies, songs and meme moments.",
-    rules: ["[Add the event rules and regulations here.]"],
     participation: "Individual registration only.",
-    coordinator: "[Add the coordinator's name and contact details.]",
   },
   {
     id: "spot-events",
@@ -121,10 +105,8 @@ export const nonTechEvents: EventItem[] = [
     skin: "event-card--spotlight",
     image: "/events/spot-events.jpg",
     imageAlt: "A group of students gathered around a tabletop activity.",
-    description: "Quick, spontaneous activities that keep the festival energy moving.",
-    rules: ["[Add the event rules and regulations here.]"],
+    description: "Quick, spontaneous activities that keep the event energy moving.",
     participation: "Individual registration only.",
-    coordinator: "[Add the coordinator's name and contact details.]",
   },
 ];
 
@@ -155,7 +137,7 @@ export const reasonsToAttend: {
   {
     number: "04",
     title: "Unforgettable Memories",
-    description: "Make a moment worth playing back long after the fest.",
+    description: "Make a moment worth playing back long after the event.",
     Icon: Film,
   },
 ];
