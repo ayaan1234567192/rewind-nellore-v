@@ -35,7 +35,7 @@ export const techEvents: EventItem[] = [
     image: "/events/ctf.jpg",
     imageAlt: "A participant facing computer monitors filled with terminal and code screens.",
     description: "Put your security instincts to the test in a capture-the-flag challenge.",
-    participation: "Individual registration only.",
+    participation: "Team registration only.",
   },
   {
     id: "rapid-fire",
@@ -46,7 +46,7 @@ export const techEvents: EventItem[] = [
     image: "/events/rapid-fire.jpg",
     imageAlt: "A student marking answers on a quiz sheet in a classroom.",
     description: "Quick questions, quick thinking and a lively quiz atmosphere.",
-    participation: "Individual registration only.",
+    participation: "Team registration only.",
   },
   {
     id: "sql-break-the-query",
@@ -71,7 +71,7 @@ export const nonTechEvents: EventItem[] = [
     image: "/events/sports-tfi-quiz.jpg",
     imageAlt: "Students competing in an energetic outdoor team sports game.",
     description: "An energetic mix of sports and TFI trivia for curious fans.",
-    participation: "Individual registration only.",
+    participation: "Team registration only.",
   },
   {
     id: "dancing",
@@ -83,7 +83,7 @@ export const nonTechEvents: EventItem[] = [
     imageAlt:
       "Michael Jackson performing live onstage with his arms outstretched in a white costume.",
     description: "Bring movement, music and stage presence to the REWIND spotlight.",
-    participation: "Individual registration only.",
+    participation: "Team registration only.",
   },
   {
     id: "movies-songs-memes",
@@ -95,7 +95,7 @@ export const nonTechEvents: EventItem[] = [
     imageAlt: "Friends watching a movie together in a cinema.",
     subtitle: "GUESS IT BEFORE THE BEAT DROPS!",
     description: "A pop-culture celebration of movies, songs and meme moments.",
-    participation: "Individual registration only.",
+    participation: "Team registration only.",
   },
   {
     id: "spot-events",
@@ -106,7 +106,7 @@ export const nonTechEvents: EventItem[] = [
     image: "/events/spot-events.jpg",
     imageAlt: "A group of students gathered around a tabletop activity.",
     description: "Quick, spontaneous activities that keep the event energy moving.",
-    participation: "Individual registration only.",
+    participation: "Team registration only.",
   },
 ];
 
