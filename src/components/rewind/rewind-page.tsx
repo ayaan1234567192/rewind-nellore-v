@@ -11,9 +11,11 @@ import {
   Flag,
   Film,
   MapPin,
+  MessageCircle,
   Menu,
   Music2,
   PanelsTopLeft,
+  Phone,
   Rewind,
   Sparkles,
   Trophy,
@@ -38,6 +40,11 @@ import {
 } from "./site-config";
 
 const eventStart = new Date("2026-12-29T00:00:00+05:30").getTime();
+
+const studentCoordinators = [
+  { name: "M. Bhargava Reddy", phone: "+91 9440791151" },
+  { name: "K. Shanushka", phone: "+91 94920 00133" },
+] as const;
 
 const scheduleEventIcons: Record<string, LucideIcon> = {
   "vibe-coding": PanelsTopLeft,
@@ -1029,6 +1036,36 @@ function Footer({
             </RegistrationAction>
           </div>
         </div>
+        <section className="footer-coordinators" aria-labelledby="footer-coordinators-title">
+          <h2 id="footer-coordinators-title">STUDENT COORDINATORS</h2>
+          <div className="footer-coordinators__grid">
+            {studentCoordinators.map(({ name, phone }) => {
+              const phoneDigits = phone.replace(/\D/g, "");
+
+              return (
+                <article className="footer-coordinator-card" key={name}>
+                  <h3>{name}</h3>
+                  <div className="footer-coordinator-card__actions">
+                    <a className="footer-coordinator-card__phone" href={`tel:+${phoneDigits}`}>
+                      <Phone size={16} aria-hidden="true" />
+                      <span>{phone}</span>
+                    </a>
+                    <a
+                      className="footer-coordinator-card__whatsapp"
+                      href={`https://wa.me/${phoneDigits}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Message ${name} on WhatsApp`}
+                    >
+                      <MessageCircle size={16} aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
         <div className="footer-bottom">
           <span>© 2026 REWIND 2K26 · Narayana Engineering College, Nellore</span>
           <span className="footer-asset-credit" id="credits">
@@ -1151,14 +1188,16 @@ export function RewindPage() {
               >
                 <h3 id="student-coordinators-title">Student Coordinators</h3>
                 <ul className="event-dialog__coordinators">
-                  <li>
-                    <span>M. Bhargava Reddy</span>
-                    <a href="tel:+919440791151">+91 9440791151</a>
-                  </li>
-                  <li>
-                    <span>K. Shanushka</span>
-                    <a href="tel:+919492000133">+91 94920 00133</a>
-                  </li>
+                  {studentCoordinators.map(({ name, phone }) => {
+                    const phoneDigits = phone.replace(/\D/g, "");
+
+                    return (
+                      <li key={name}>
+                        <span>{name}</span>
+                        <a href={`tel:+${phoneDigits}`}>{phone}</a>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
               <section className="event-dialog__section" aria-labelledby="event-rules-title">
